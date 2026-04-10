@@ -1,0 +1,1665 @@
+/* =========================
+   BASE
+========================= */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.8);
+    z-index: 1000;
+}
+
+.logo img {
+    height: 45px;
+    object-fit: contain;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00aaff;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+    position: relative;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("../img/clinica.jpg");
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(0, 170, 255, 0.6),
+        rgba(0, 0, 0, 0.5)
+    );
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.hero-puntos {
+    margin: 20px 0;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+
+.hero-puntos span {
+    background: rgba(255,255,255,0.15);
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+/* =========================
+   BOTONES (UNIFICADOS 🔥)
+========================= */
+.btn,
+.btn-secundario {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 15px;
+    text-decoration: none;
+    text-align: center;
+    min-width: 180px;
+    transition: 0.3s ease;
+}
+
+.btn {
+    background: #00aaff;
+    color: white;
+}
+
+.btn:hover {
+    background: #008ecc;
+}
+
+.btn-secundario {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-secundario:hover {
+    background: white;
+    color: #00aaff;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* =========================
+   SERVICIOS
+========================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 30px 20px;
+    background: white;
+    border-radius: 20px;
+    min-height: 180px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+/* HOVER SERVICIOS */
+.limpieza:hover {
+    background: #e0f7ff;
+    border-radius: 50px;
+    border-color: #00aaff;
+}
+
+.blanqueamiento:hover {
+    background: #fff7e0;
+    border-radius: 50px;
+    border-color: #ffaa00;
+}
+
+.ortodoncia:hover {
+    background: #f0e0ff;
+    border-radius: 50px;
+    border-color: #9b59b6;
+}
+
+.endodoncia:hover {
+    background: #ffe0e0;
+    border-radius: 50px;
+    border-color: #ff4d4d;
+}
+
+/* =========================
+   TESTIMONIOS
+========================= */
+.testimonios {
+    background: #f0faff;
+}
+
+.slider {
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+.slide-track {
+    display: flex;
+    width: calc(250px * 8);
+    animation: scroll 20s linear infinite;
+}
+
+.slide {
+    width: 250px;
+    margin: 0 15px;
+    padding: 20px;
+    background: white;
+    border-radius: 20px;
+    min-height: 120px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* =========================
+   FORMULARIO
+========================= */
+.cita-box {
+    background: white;
+    padding: 30px;
+    border-radius: 40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 350px;
+    margin: auto;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+input:focus {
+    border-color: #00aaff;
+}
+
+button {
+    padding: 12px;
+    border-radius: 20px;
+    background: #00aaff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #008ecc;
+}
+
+/* =========================
+   CONTACTO
+========================= */
+.contacto {
+    background: linear-gradient(to right, #00aaff, #00ffaa);
+    color: white;
+    padding: 60px 20px;
+}
+
+.contacto-box {
+    background: white;
+    color: #333;
+    padding: 30px;
+    border-radius: 30px;
+    max-width: 350px;
+    margin: 20px auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.btn-contacto {
+    display: inline-block;
+    margin-top: 15px;
+    background: #25D366;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+.marca {
+    margin-top: 20px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* =========================
+   WHATSAPP FLOAT
+========================= */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+/* =========================
+   ANIMACIONES
+========================= */
+.animado {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.animado.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   NOSOTROS
+========================= */
+.nosotros {
+    background: #f9fcff;
+}
+
+.nosotros-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* TEXTO */
+.nosotros-texto {
+    text-align: left;
+}
+
+.nosotros-texto h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.intro {
+    font-weight: 600;
+    color: #00aaff;
+    margin-bottom: 15px;
+}
+
+.nosotros-texto p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+/* PUNTOS */
+.nosotros-puntos {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nosotros-puntos span {
+    background: #e0f7ff;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* IMAGEN */
+.nosotros-img img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   NOSOTROS PREMIUM
+========================= */
+.nosotros {
+    background: linear-gradient(to bottom, #f9fcff, #ffffff);
+    padding: 80px 20px;
+}
+
+.nosotros-wrapper {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+/* BLOQUE PRINCIPAL */
+.nosotros-main h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.nosotros-main .intro {
+    font-size: 18px;
+    color: #00aaff;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.nosotros-main .descripcion {
+    max-width: 700px;
+    margin: auto;
+    color: #555;
+}
+
+/* STATS */
+.nosotros-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.stat h3 {
+    color: #00aaff;
+    font-size: 28px;
+}
+
+.stat p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* TARJETAS */
+.nosotros-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card-nosotros {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+/* HOVER PRO */
+.card-nosotros:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card-nosotros h4 {
+    margin-bottom: 10px;
+    color: #00aaff;
+}
+
+.card-nosotros p {
+    color: #555;
+    font-size: 14px;
+}
+
+/* CTA NOSOTROS */
+.nosotros-cta {
+    margin-top: 40px;
+}
+
+.nosotros-cta p {
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+/* EFECTO MÁS PRO A TARJETAS */
+.card-nosotros {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.card-nosotros:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    border-color: #00aaff;
+}
+
+/* =========================
+   DOCTOR PROFILE
+========================= */
+.doctor-box {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 40px auto;
+    max-width: 700px;
+    background: white;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: left;
+    transition: 0.3s;
+}
+
+.doctor-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.doctor-box img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.doctor-info h4 {
+    margin: 0;
+    color: #00aaff;
+}
+
+.doctor-info span {
+    font-size: 14px;
+    color: #666;
+}
+
+.doctor-info p {
+    font-size: 14px;
+    margin-top: 10px;
+    color: #555;
+}
+
+/* =========================
+   SERVICIOS PREMIUM
+========================= */
+.servicios {
+    background: #f9fcff;
+}
+
+.servicios h2 {
+    font-size: 32px;
+}
+
+.servicios-sub {
+    color: #555;
+    margin-bottom: 40px;
+}
+
+/* GRID */
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.servicio-card {
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    text-align: left;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2px solid transparent;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+/* TOP */
+.servicio-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.servicio-top span {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eee;
+}
+
+/* TEXTO */
+.servicio-card p {
+    margin: 15px 0;
+    color: #555;
+}
+
+/* BOTÓN */
+.btn-servicio {
+    text-align: center;
+    padding: 10px;
+    border-radius: 20px;
+    text-decoration: none;
+    background: #00aaff;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-servicio:hover {
+    background: #008ecc;
+}
+
+/* HOVER POR SERVICIO */
+.limpieza:hover {
+    border-color: #00aaff;
+    transform: translateY(-6px);
+}
+
+.blanqueamiento:hover {
+    border-color: #ffaa00;
+    transform: translateY(-6px);
+}
+
+.ortodoncia:hover {
+    border-color: #9b59b6;
+    transform: translateY(-6px);
+}
+
+.endodoncia:hover {
+    border-color: #ff4d4d;
+    transform: translateY(-6px);
+}
+
+/* =========================
+   SERVICIOS ULTRA PREMIUM
+========================= */
+.servicios {
+    background: #f9fcff;
+}
+
+.servicios-sub {
+    margin-bottom: 40px;
+    color: #555;
+}
+
+/* GRID */
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+/* CARD BASE */
+.servicio-card {
+    position: relative;
+    height: 260px;
+    border-radius: 25px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    color: white;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+/* IMAGEN DE FONDO */
+.servicio-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    transition: 0.4s;
+}
+
+/* OVERLAY */
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.85;
+    transition: 0.3s;
+}
+
+/* CONTENIDO */
+.contenido {
+    position: relative;
+    z-index: 2;
+}
+
+.contenido h3 {
+    margin-bottom: 10px;
+}
+
+.contenido p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* BOTÓN */
+.btn-servicio {
+    background: white;
+    color: #00aaff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* HOVER */
+.servicio-card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.servicio-card:hover .overlay {
+    opacity: 0.6;
+}
+
+/* =========================
+   COLORES + IMÁGENES
+========================= */
+
+/* LIMPIEZA */
+.limpieza::before {
+    background-image: url("../img/limpieza.jpg");
+}
+.limpieza .overlay {
+    background: #00aaff;
+}
+
+/* BLANQUEAMIENTO */
+.blanqueamiento::before {
+    background-image: url("../img/blanqueamiento.jpg");
+}
+.blanqueamiento .overlay {
+    background: #ffaa00;
+}
+
+/* ORTODONCIA */
+.ortodoncia::before {
+    background-image: url("../img/ortodoncia.jpg");
+}
+.ortodoncia .overlay {
+    background: #9b59b6;
+}
+
+/* ENDODONCIA */
+.endodoncia::before {
+    background-image: url("../img/endodoncia.jpg");
+}
+.endodoncia .overlay {
+    background: #ff4d4d;
+}
+
+/* CONTENIDO MEJORADO */
+.contenido {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.desc {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.detalle {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* BOTÓN PRO */
+.btn-servicio {
+    display: block;
+    margin: 0 auto; /* 👈 centrado */
+    width: 70%;
+    text-align: center;
+    padding: 10px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    background: white;
+    color: #00aaff;
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER ELEGANTE */
+.btn-servicio:hover {
+    background: #00aaff;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* =========================
+   CITA PRO
+========================= */
+.cita {
+    background: linear-gradient(to right, #00aaff, #00ffaa);
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+}
+
+.cita-container {
+    max-width: 600px;
+    margin: auto;
+}
+
+.cita h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.cita-sub {
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* CAJA */
+.cita-box {
+    background: white;
+    padding: 35px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* INPUTS */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 14px;
+}
+
+/* LABEL FLOTANTE */
+.input-group label {
+    position: absolute;
+    left: 18px;
+    top: 14px;
+    font-size: 13px;
+    color: #555; /* 🔥 más oscuro */
+    background: #ffffff; /* opcional */
+    padding: 0 5px;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+/* EFECTO FOCUS */
+.input-group input:focus + label,
+.input-group input:valid + label {
+    top: -8px;
+    font-size: 11px;
+    color: #00aaff;
+}
+
+/* BOTÓN PRO */
+.btn-cita {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    background: #00aaff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cita:hover {
+    background: #008ecc;
+    transform: scale(1.03);
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 14px 20px; /* 👈 MÁS AIRE LATERAL */
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    box-sizing: border-box; /* 🔥 CLAVE */
+}
+
+/* ERROR */
+input:invalid {
+    border-color: #ff4d4d;
+}
+
+/* SOLO cuando el usuario interactúa */
+input:focus:invalid {
+    border-color: #ff4d4d;
+}
+
+/* CUANDO ESTÁ BIEN */
+input:valid {
+    border-color: #00aaff;
+}
+
+.flatpickr-calendar {
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.flatpickr-calendar {
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.flatpickr-day.selected {
+    background: #00aaff;
+}
+
+input:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 11px;
+    color: #00aaff;
+}
+
+.mensaje-form {
+    margin-top: 15px;
+    font-size: 14px;
+    display: none;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.mensaje-form.error {
+    display: block;
+    background: #ffe0e0;
+    color: #b30000;
+}
+
+.mensaje-form.ok {
+    display: block;
+    background: #e0ffe7;
+    color: #007a33;
+}
+
+/* =========================
+   CONTACTO PREMIUM
+========================= */
+.contacto {
+    background: linear-gradient(to right, #00aaff, #00ffaa);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.contacto-sub {
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.contacto-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* INFO */
+.contacto-info {
+    background: white;
+    color: #333;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: left;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.item {
+    margin-bottom: 20px;
+}
+
+.item h4 {
+    color: #00aaff;
+    margin-bottom: 5px;
+}
+
+/* BOTÓN */
+.btn-contacto {
+    display: block;
+    margin-top: 20px;
+    background: #25D366;
+    color: white;
+    padding: 12px;
+    border-radius: 25px;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-contacto:hover {
+    transform: scale(1.05);
+}
+
+/* MAPA */
+.contacto-mapa iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 25px;
+}
+
+/* MARCA */
+.marca {
+    margin-top: 40px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* =========================
+   CONTACTO NIVEL PRO
+========================= */
+.contacto {
+    background: linear-gradient(to right, #00aaff, #00ffaa);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.contacto-sub {
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+/* GRID */
+.contacto-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* INFO BOX */
+.contacto-info {
+    background: white;
+    color: #333;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: left;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* ITEMS */
+.item {
+    margin-bottom: 20px;
+}
+
+.item h4 {
+    color: #00aaff;
+    margin-bottom: 5px;
+}
+
+.item p {
+    font-size: 14px;
+}
+
+/* BOTÓN */
+.btn-contacto {
+    display: block;
+    margin-top: 25px;
+    background: #25D366;
+    color: white;
+    padding: 14px;
+    border-radius: 30px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-contacto:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* MAPA */
+.contacto-mapa iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 25px;
+    border: none;
+    min-height: 350px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* FRASE */
+.contacto-frase {
+    margin-top: 50px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: italic;
+    opacity: 0.95;
+}
+
+/* MARCA */
+.marca {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* =========================
+   CONTACTO NIVEL PRO
+========================= */
+.contacto {
+    background: linear-gradient(to right, #00aaff, #00ffaa);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.contacto-sub {
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+/* GRID */
+.contacto-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* INFO BOX */
+.contacto-info {
+    background: white;
+    color: #333;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: left;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* ITEMS */
+.item {
+    margin-bottom: 20px;
+}
+
+.item h4 {
+    color: #00aaff;
+    margin-bottom: 5px;
+}
+
+.item p {
+    font-size: 14px;
+}
+
+/* BOTÓN */
+.btn-contacto {
+    display: block;
+    margin-top: 25px;
+    background: #25D366;
+    color: white;
+    padding: 14px;
+    border-radius: 30px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-contacto:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* MAPA */
+.contacto-mapa iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 25px;
+    border: none;
+    min-height: 350px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* FRASE */
+.contacto-frase {
+    margin-top: 50px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: italic;
+    opacity: 0.95;
+}
+
+/* MARCA */
+.marca {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* =========================
+   CONTACTO FINAL AJUSTADO
+========================= */
+.contacto {
+    background: #ffffff;
+    color: #333;
+    padding: 60px 20px; /* balanceado */
+}
+
+/* CONTENEDOR */
+.contacto-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1050px;
+    margin: auto;
+    align-items: center;
+}
+
+/* INFO */
+.contacto-info {
+    background: #f9fbfd;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* TITULO */
+.contacto-info h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* SUB */
+.contacto-sub {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+/* ITEMS */
+.contacto-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ITEM */
+.item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+/* ICONO */
+.item span {
+    font-size: 16px;
+}
+
+/* BOTÓN */
+.btn-contacto {
+    display: inline-block;
+    margin-top: 18px;
+    background: #25D366;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-contacto:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* MAPA */
+.contacto-mapa iframe {
+    width: 100%;
+    height: 280px;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* MARCA */
+.marca {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 13px;
+    color: #888;
+}
+
+/* =========================
+   FIX CONTACTO (SIN ROMPER)
+========================= */
+.contacto {
+    background: #ffffff !important;
+    color: #333 !important;
+    padding: 50px 20px !important;
+}
+
+.contacto-container {
+    max-width: 900px !important;
+    gap: 20px !important;
+}
+
+/* CAJA */
+.contacto-box {
+    padding: 20px !important;
+    border-radius: 18px !important;
+}
+
+/* ITEMS */
+.contacto-box p {
+    margin: 8px 0 !important;
+    font-size: 14px !important;
+}
+
+/* BOTÓN */
+.btn-contacto {
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    border-radius: 20px !important;
+}
+
+/* MAPA */
+.contacto-mapa iframe {
+    height: 250px !important;
+    border-radius: 15px !important;
+}
+
+/* MARCA */
+.marca {
+    margin-top: 25px !important;
+    font-size: 12px !important;
+}
+
+/* =========================
+   FIX ESPACIADO CONTACTO
+========================= */
+
+/* Reduce separación entre items */
+.contacto .item {
+    margin-bottom: 8px !important; /* antes 20px */
+}
+
+/* Alinea mejor icono + texto */
+.contacto .item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Quita espacios extra del texto */
+.contacto .item p {
+    margin: 0 !important;
+    line-height: 1.4;
+}
+
+/* Ajusta la caja */
+.contacto-box {
+    padding: 20px !important;
+}
+
+/* Ajusta separación general */
+.contacto-sub {
+    margin-bottom: 15px !important;
+}
+
+/* =========================
+   MAPA MÁS COMPACTO
+========================= */
+.contacto-mapa iframe {
+    height: 220px !important;
+    max-width: 100%;
+}
+
+/* =========================
+   FIX CITA COMPACTA
+========================= */
+
+/* Reduce altura general */
+.cita {
+    padding: 60px 20px !important; /* antes 80 */
+}
+
+/* Caja más compacta */
+.cita-box {
+    padding: 25px !important;
+    border-radius: 25px !important;
+}
+
+/* Inputs más pequeños */
+.input-group {
+    margin-bottom: 15px !important;
+}
+
+/* Inputs menos altos */
+.input-group input,
+.input-group select {
+    padding: 12px 16px !important;
+    font-size: 14px;
+}
+
+/* Botón más elegante */
+.btn-cita {
+    padding: 12px !important;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+/* Texto superior más compacto */
+.cita-sub {
+    margin-bottom: 20px !important;
+}
+
+/* =========================
+   CITA ULTRA PRO
+========================= */
+
+.cita {
+    background: linear-gradient(to right, #00aaff, #00ffaa);
+    padding: 70px 20px;
+    color: white;
+}
+
+/* GRID */
+.cita-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1000px;
+    margin: auto;
+    align-items: center;
+}
+
+/* IZQUIERDA */
+.cita-info {
+    text-align: left;
+}
+
+.cita-info h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cita-texto {
+    margin-bottom: 20px;
+    opacity: 0.95;
+}
+
+/* BENEFICIOS */
+.cita-beneficios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* EXTRA */
+.cita-extra {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* FORM */
+.cita-box {
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* INPUTS MÁS COMPACTOS */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input,
+.input-group select {
+    padding: 12px 16px;
+}
+
+/* BOTÓN */
+.btn-cita {
+    margin-top: 10px;
+}
+
+.whatsapp img {
+    width: 60px;
+    height: 60px;
+}
+
+/* BOTÓN WHATSAPP GLASS */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    width: 55px;
+    height: 55px;
+
+    background: rgba(30, 218, 13, 0.15); /* transparente */
+    backdrop-filter: blur(10px);
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 8px 20px rgba(155, 24, 24, 0.15);
+    transition: 0.3s;
+}
+
+/* ICONO */
+.whatsapp svg {
+    width: 28px;
+    height: 28px;
+    fill: #25D366;
+}
+
+/* HOVER */
+.whatsapp:hover {
+    background: #c3cec7;
+}
+
+.whatsapp:hover svg {
+    fill: white;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.input-group input,
+.input-group select {
+    background: white; /* 🔥 CLAVE */
+    position: relative;
+    z-index: 1;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group select:focus + label,
+.input-group select:valid + label {
+    top: -8px;
+    font-size: 11px;
+    color: #00aaff;
+}
+
+/* CONTENEDOR */
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+/* INPUT */
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+/* CUANDO SE ACTIVA */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group select:focus + label,
+.input-group select:valid + label {
+    top: -8px;
+    font-size: 11px;
+    color: #00aaff;
+}
+
+.input-group {
+    background: #f9f9f9;
+    border-radius: 25px;
+}
+
+.input-group label {
+    color: #00aaff;
+    font-weight: 500;
+}
+
+/* =========================
+   FIX LABEL ENCIMA DEL INPUT
+========================= */
+
+/* INPUT debajo */
+.input-group input,
+.input-group select {
+    position: relative;
+    z-index: 1;
+    background: transparent; /* 👈 importante */
+}
+
+/* LABEL encima */
+.input-group label {
+    position: absolute;
+    left: 18px;
+    top: 14px;
+    z-index: 2; /* 🔥 CLAVE */
+    background: #ffffff;
+    padding: 0 5px;
+}
+
+.input-group input:focus,
+.input-group input:not(:placeholder-shown) {
+    background: white;
+}
+
